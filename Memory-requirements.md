@@ -1,0 +1,3 @@
+How much memory Hydra needs depends on the amount of indexers you use, the size of the database (which is directly related to the number of indexers and how long it's been running) and how you use it. Stats calculation takes the most memory. For almost everything else the default memory settings should suffice. If you experience OutOfMemory errors increase the memory setting in the main config. Java uses more memory than what you configure there.
+
+If you run a machine with very little memory I recommend sticking with Hydra 1 which only takes about 60MB of memory compared to the about 200-300MB which Hydra 2 uses.
