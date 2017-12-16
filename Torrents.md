@@ -7,4 +7,4 @@ Hydra does not support downloaders for torrents, mainly because there are so man
 ### Torznab endpoint
 Hydra will not select any torznab indexers for default external API requests. External tools using the regular API endpoint cannot handle torznab results.
 
-But there's a specific endpoint for torznab: `/torznab/api`. If you have multiple torznab engines you can add them to Hydra and then add Hydra to any tool that supports torznab using the URL `<yourUrl>/torznab/api`. Everything described in [https://github.com/theotherp/nzbhydra2/wiki/External-API,-RSS-and-cached-queries](External API, RSS and cached queries) applies here as well.
+But there's a specific endpoint for torznab: `/torznab`. If you have multiple torznab engines you can add them to Hydra and then add Hydra to any tool that supports torznab using the URL `<yourUrl>/torznab`. Everything described in [https://github.com/theotherp/nzbhydra2/wiki/External-API,-RSS-and-cached-queries](External API, RSS and cached queries) applies here as well.
