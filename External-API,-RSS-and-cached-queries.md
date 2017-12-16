@@ -17,7 +17,7 @@ Every query can be cached for a configurable amount of time. Just add a paramete
 
 `http://127.0.0.1:5076/api?apikey=myapikey&t=tvsearch&cachetime=60` will search for new TV show releases. If the very same query was executed in the last 60 minutes your indexers won't be queried but instead the cached results will be returned. When the cached query results are older than 60 minutes your indexers will be queried and the new results are stored in the cache.
 
-They cache key consists of any other API parameter, i.e. only queries with exactly the same parameters will be matched. If you added a category to the URL above (`http://127.0.0.1:5076/api?apikey=myapikey&t=tvsearch&cachetime=60&cat=5040`) it would be executed without and stored as a different cache entry.
+They cache key consists of any other API parameter, i.e. only queries with exactly the same parameters will be matched. If you added a category to the URL above (`http://127.0.0.1:5076/api?apikey=myapikey&t=tvsearch&cachetime=60&cat=5040`) it would be executed again and stored as a different cache entry.
 
 ### RSS
 As the newznab spec follows RSS standards any search result should be readable from an RSS reader or any tool supporting RSS feeds (e.g. NZBGet). If you want you can use the endpoint `/rss` but it's effectively the same as `/api`.
