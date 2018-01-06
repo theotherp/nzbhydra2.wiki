@@ -1,4 +1,6 @@
-If you expose Hydra to the internet I strongly recommend putting it behind a reverse proxy. The following are example configs for Apache and nginx:
+If you expose Hydra to the internet I strongly recommend putting it behind a reverse proxy. The following are example configs for Apache and nginx. 
+
+Note: If you're using subdomains you don't need to set an URL base ("/nzbhydra2/") in Apache/Nginx and Hydra.
 
 # Apache
 	<VirtualHost *:1234>
