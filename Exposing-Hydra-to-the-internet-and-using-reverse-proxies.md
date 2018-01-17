@@ -28,7 +28,7 @@ If you want your Hydra instance to be accessible from other computersI strongly 
 		ProxyPass /nzbhydra2/ http://127.0.0.1:5076/nzbhydra2/
 		ProxyPassReverse /nzbhydra2/ http://127.0.0.1:5076/nzbhydra2/
 	</VirtualHost>
-Make sure to include all the important headers (x-forwarded-to, x-forwarded-proto and host or x-forwarded-host. Also X-Forwarded-For to get the actual IPs of callers
+Make sure to include all the important headers (x-forwarded-to, x-forwarded-proto and host or x-forwarded-host. Also X-Forwarded-For to get the actual IPs of callers and x-forwarded-port if the port is not 80
 	
 
 # nginx
@@ -47,7 +47,7 @@ Make sure to include all the important headers (x-forwarded-to, x-forwarded-prot
 			proxy_set_header        Scheme				$scheme;
 			proxy_set_header        X-Forwarded-For		$proxy_add_x_forwarded_for;
 			proxy_set_header        X-Forwarded-Proto	$scheme;
-			proxy_set_header        X-Forwarded-Host	$host:4000; #It's important to include the port if it's != 80
+			proxy_set_header        X-Forwarded-Host	$host:4000; #It's important to include the port if it's != 80 or set x-forwarded-port
 			proxy_redirect off;
 			#You might want to read https://serverfault.com/questions/314574/nginx-real-ip-header-and-x-forwarded-for-seems-wrong/414166#414166 to get the actual real IPs
 		}
