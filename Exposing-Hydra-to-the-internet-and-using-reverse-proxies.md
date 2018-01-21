@@ -33,9 +33,9 @@ Make sure to include all the important headers (x-forwarded-to, x-forwarded-prot
 
 # nginx
 	server {
-		listen       4000;
+		listen       443;
 		#If you use a different port make sure to include it in the X-Forwarded-Host header or set X-Forwarded-Port
-		server_name  yourdomain;
+		server_name  192.168.1.111;
 		ssl on;
 		ssl_certificate      nzbhydra.crt;
 		ssl_certificate_key  nzbhydra.key;
@@ -47,9 +47,8 @@ Make sure to include all the important headers (x-forwarded-to, x-forwarded-prot
 			proxy_set_header        Scheme				$scheme;
 			proxy_set_header        X-Forwarded-For		$proxy_add_x_forwarded_for;
 			proxy_set_header        X-Forwarded-Proto	$scheme;
-			proxy_set_header        X-Forwarded-Host	$host:4000; #It's important to include the port if it's != 80 or set x-forwarded-port
+			proxy_set_header        X-Forwarded-Host	$host;
 			proxy_redirect off;
-			#You might want to read https://serverfault.com/questions/314574/nginx-real-ip-header-and-x-forwarded-for-seems-wrong/414166#414166 to get the actual real IPs
 		}
 	}
 
