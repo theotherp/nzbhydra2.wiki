@@ -34,7 +34,7 @@ Make sure to include all the important headers (x-forwarded-to, x-forwarded-prot
 # nginx
 	server {
 		listen       4000;
-		#If you use a differenr port make sure to include it in the X-Forwarded-Host header or set X-Forwarded-Port
+		#If you use a different port make sure to include it in the X-Forwarded-Host header or set X-Forwarded-Port
 		server_name  yourdomain;
 		ssl on;
 		ssl_certificate      nzbhydra.crt;
