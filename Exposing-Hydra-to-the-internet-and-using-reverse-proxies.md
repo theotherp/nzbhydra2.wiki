@@ -1,4 +1,6 @@
-If you want your Hydra instance to be accessible from other computersI strongly recommend putting it behind a basic auth protected reverse proxy (e.g. Apache or nginx).
+If you want your Hydra instance to be accessible from other computers I strongly recommend putting it behind a basic auth protected reverse proxy (e.g. Apache or nginx).
+
+Make sure to include all the important headers (x-forwarded-to, x-forwarded-proto and host or x-forwarded-host). Also X-Forwarded-For to get the actual IPs of callers and x-forwarded-port if the port is not 80 or 443
 
 # Apache
 	<VirtualHost *:443>
@@ -26,9 +28,7 @@ If you want your Hydra instance to be accessible from other computersI strongly 
 
 		ProxyPass /nzbhydra2/ http://127.0.0.1:5076/nzbhydra2/
 		ProxyPassReverse /nzbhydra2/ http://127.0.0.1:5076/nzbhydra2/
-	</VirtualHost>
-Make sure to include all the important headers (x-forwarded-to, x-forwarded-proto and host or x-forwarded-host. Also X-Forwarded-For to get the actual IPs of callers and x-forwarded-port if the port is not 80
-	
+	</VirtualHost>	
 
 # nginx
 	server {
