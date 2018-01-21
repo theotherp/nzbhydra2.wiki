@@ -1,7 +1,8 @@
 If you want your Hydra instance to be accessible from other computersI strongly recommend putting it behind a basic auth protected reverse proxy (e.g. Apache or nginx).
 
 # Apache
-	<VirtualHost *:4001>
+	<VirtualHost *:443>
+		#If you use a different port make sure to include it in the X-Forwarded-Host header or set X-Forwarded-Port
 		ServerName localhost
 		SSLProxyEngine On
 		SSLProxyCheckPeerCN off
@@ -19,8 +20,6 @@ If you want your Hydra instance to be accessible from other computersI strongly 
 		#Make sure to load module remoteip
 		RemoteIPHeader X-Forwarded-For
 		RemoteIPHeader X-Real-IP
-		#Set to the port of the VirtualHost
-		RequestHeader set X-Forwarded-Port 4001
 		#Add missing trailing slash because otherwise you will get a 404 when calling without it
 		RewriteEngine on
 		RewriteRule ^/nzbhydra2$ /nzbhydra2/ [R] 
