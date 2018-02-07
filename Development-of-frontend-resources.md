@@ -13,6 +13,6 @@ Never edit the files in the `src/main/resources/static`. They're automatically g
 Note: Steps 1-4 are only needed the first time or whenever I make changes to the files `bower.json` or `package.json`.
 
 If you don't have gulp installed:
-1. Install NodeJS
+1. Install NodeJS: [Download](https://nodejs.org/en/download/) or [use a package manager](https://nodejs.org/en/download/package-manager/#windows)
 2. Install gulp: `npm install -g gulp-cli`
 3. Install bower: `npm install -g bower`
