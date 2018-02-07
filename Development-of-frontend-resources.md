@@ -2,6 +2,14 @@ If you want to help with the development of the UI (JS, CSS, etc.) please follow
 
 Never edit the files in the `src/main/resources/static`. They're automatically generated, at parts minified and are not meant to be human readable.
 
+### Prerequisites
+If you already have gulp installed go to the next chapter.
+1. Install NodeJS: [Download](https://nodejs.org/en/download/) or [use a package manager](https://nodejs.org/en/download/package-manager/#windows)
+2. Install gulp: `npm install -g gulp-cli`
+3. Install bower: `npm install -g bower`
+
+### Running gulp
+
 1. In the main folder of your NZBHydra 2 installation (where readme.md is located) create a folder 'static' (restart Hydra if already started)
 2. Clone the repository somewhere else and in a command line window go to the `core` folder
 3. Install node modules: `npm install`
@@ -11,8 +19,3 @@ Never edit the files in the `src/main/resources/static`. They're automatically g
 7. Create a PR for your changes to the `develop` branch.
 
 Note: Steps 1-4 are only needed the first time or whenever I make changes to the files `bower.json` or `package.json`.
-
-If you don't have gulp installed:
-1. Install NodeJS: [Download](https://nodejs.org/en/download/) or [use a package manager](https://nodejs.org/en/download/package-manager/#windows)
-2. Install gulp: `npm install -g gulp-cli`
-3. Install bower: `npm install -g bower`
