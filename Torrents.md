@@ -13,5 +13,6 @@ Hydra will not select any torznab indexers for default external API requests. Ex
 
 But there's a specific endpoint for torznab: `/torznab`. If you have multiple torznab engines you can add them to Hydra and then add Hydra to any tool that supports torznab using the URL `<yourUrl>/torznab`. Everything described in [External API, RSS and cached queries](https://github.com/theotherp/nzbhydra2/wiki/External-API,-RSS-and-cached-queries) applies here as well.
 
+Please note that the category mapping for torrent search engines is very wonky. Results may get mapped to a wrong category so if you chose to enable a torznab indexer only for certain categories this may result in all results being thrown away.
 
 **Note**: A bug may cause duplicate torznab results (over time). See [#6](https://github.com/theotherp/nzbhydra2/issues/6)
