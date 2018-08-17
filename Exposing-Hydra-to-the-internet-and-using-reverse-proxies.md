@@ -40,7 +40,7 @@ Make sure to include all the important headers (x-forwarded-to, x-forwarded-prot
 		ssl_certificate_key  nzbhydra.key;
 
 		location /nzbhydra2 {
-			proxy_pass http://127.0.0.1:5076/nzbhydra2/;
+			proxy_pass http://127.0.0.1:5076/nzbhydra2;
 			proxy_set_header        X-Real-IP			$remote_addr;
 			proxy_set_header        Host				$host;
 			proxy_set_header        Scheme				$scheme;
