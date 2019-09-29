@@ -19,6 +19,8 @@ Every query can be cached for a configurable amount of time. Just add a paramete
 
 They cache key consists of any other API parameter, i.e. only queries with exactly the same parameters will be matched. If you added a category to the URL above (`http://127.0.0.1:5076/api?apikey=myapikey&t=tvsearch&cachetime=60&cat=5040`) it would be executed again and stored as a different cache entry.
 
+You may also define a global cache time in the config. This will always be used for any search except API searches that define a cache time in which case the one from the API call will be used.
+
 ## RSS
 As the newznab spec follows RSS standards any search result should be readable from an RSS reader or any tool supporting RSS feeds (e.g. NZBGet). If you want you can use the endpoint `/rss` but it's effectively the same as `/api`.
 
