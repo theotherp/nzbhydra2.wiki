@@ -14,6 +14,8 @@ Examples:
 | 1  |  1 |  100 |
 | 10  |  9 | 111  |
 
-As you can see the first example produces a very high score because in this case the indexer from which the download was made was the only one out of 10 indexers which contained the result. Without this indexer the download could not have been made. In the last example the indexer gets only a low score because the downloaded result was also found on 9 other indexers.
+As you can see the first example produces a very high score because in this case the indexer from which the download was made was the only one out of 10 indexers which contained the result. Without this indexer the download could not have been made. In the last example the indexer gets only a low score because the downloaded result was also found on 9 other indexers. 
+
+These scores are then multiplied with the number of scores per indexer to make sure that indexers that are often used and would often return results are scored better than those which provide high scores but rarely.
 
 If you have any ideas how to improve this calculation feel free to contact me.
