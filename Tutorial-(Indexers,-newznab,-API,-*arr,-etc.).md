@@ -65,10 +65,12 @@ Torrent trackers also usually don't have an API to be searched. To fix that torz
 
 Due to their nature these trackers often don't support any search types or perhaps only one and rarely any IDs. NZBhydra allows to read the jackett config and automatically add all its configured trackers. In this case the supported search types and IDs are pulled from the config and not determined by brute force.
 
-# Why link programs to NZBHydra?
+# Linking programs to NZBHydra
 By now you hopefully understand what NZBHydra does and how it works but perhaps not why you should (or perhaps shouldn't) use it. This part does not touch NZBHydra as a manual search tool. There's no downside there. This part rather discusses the pros and contras of adding NZBHydra as an indexer to your programs.
 
-## Pro
+## Why?
+
+### Pro
 1. You refer all your programs (Sonarr, Radarr, Lidarr, LL, Mylar, etc.) to NZBHydra. You enter your indexers once in NZBHydra. Whenever you have a new indexer you only need to configure it once.
 2. You can configure all your jackett trackers automatically instead of having to add each one manually.
 3. You have vastly more options to (pre)filter the results by filtering out results with or without certain words or regexes, usenet poster, usenet group, etc.
@@ -76,6 +78,9 @@ By now you hopefully understand what NZBHydra does and how it works but perhaps 
 5. You get finer control over the access of the indexers: You can do load balancing, account for the API limit, use indexers only for update queries or only specific search queries or only certain categories.
 6. You get query generation and conversion between IDs (i.e. if a program provides a TMDB ID and the indexer only supports IMDB then NZBHydra will convert it).
 
-# Contra
+### Contra
 1. You add NZBHydra as a single point of failure. If it crashes or has a bug all the other programs don't work properly.
 2. NZBHydra aggregates all your search results and returns the newest 100. *arr will use paging to get up to 1000 results and then stop. All your results must fit into this limit of 1000 results whereas, when you add each indexer individually to *arr, the limit applies only to that indexer's results. That means with NZBHydra you *may* miss results because they're outside this scope 1000 results. I personally don't think that's ever a problem but it's possible and gets more probable with every indexer (and especially tracker) you add.
+
+## How?
+On the NZBHydra config in the upper right there's an "API?" button. Click it. Use the shown URLs and API key to add NZBHydra as you would add any indexer to your program. Make sure to use the correct endpoints (one for newznab / usenet und one for torznab / torrents).
