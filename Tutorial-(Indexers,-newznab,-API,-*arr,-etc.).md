@@ -79,7 +79,7 @@ By now you hopefully understand what NZBHydra does and how it works but perhaps 
 6. You get query generation and conversion between IDs (i.e. if a program provides a TMDB ID and the indexer only supports IMDB then NZBHydra will convert it).
 
 ### Contra
-1. You add NZBHydra as a single point of failure. If it crashes or has a bug all the other programs don't work properly.
+1. You add NZBHydra as a single point of failure. If it crashes or has a bug all the other programs don't work properly. Once a download fails (e.g. because the indexer is offline or the download limit has been reached) Sonarr may disable NZBHydra for a while.
 2. NZBHydra aggregates all your search results and returns the newest 100. *arr will use paging to get up to 1000 results and then stop. All your results must fit into this limit of 1000 results whereas, when you add each indexer individually to *arr, the limit applies only to that indexer's results. That means with NZBHydra you *may* miss results because they're outside this scope 1000 results. I personally don't think that's ever a problem but it's possible and gets more probable with every indexer (and especially tracker) you add.
 
 ## How?
