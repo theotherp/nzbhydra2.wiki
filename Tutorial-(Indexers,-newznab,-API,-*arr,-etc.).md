@@ -84,3 +84,16 @@ By now you hopefully understand what NZBHydra does and how it works but perhaps 
 
 ## How?
 On the NZBHydra config in the upper right there's an "API?" button. Click it. Use the shown URLs and API key to add NZBHydra as you would add any indexer to your program. Make sure to use the correct endpoints (one for newznab / usenet und one for torznab / torrents).
+
+# Duplicates and indexer priority
+With multiple indexers it's likely that NZBHydra will find results on different indexers that actually link to the same usenet upload. I call these duplicates. Two results are considered duplicates if they have the same title, usenet group, usenet poster and roughly the same size and age. Two results which share the same title but differ in any of those other attributes are _not_ duplicates. The idea is that it doesn't matter which of the duplicates you download, if the download fails it doesn't make sense to download any of the others because it's the same upload on usenet and they will fail as well.
+
+By default duplicates are hidden in the GUI although you can enable their display via the display options dropdown. For API calls just one of the duplicates is returned. In either case NZBHydra must decide which of the results of a duplicate group to show first / return. This decision is made using two values (in that order): 
+1. The indexer priority.
+2. The result age.
+
+By default all indexers have the same priority. The result from the indexer with the highest priority value is chosen. If those are equal then the newest result is chosen (just to be deterministic, it doesn't really matter as the results are duplicates and their age is nearly the same).
+
+The idea is that you assign indexers which allow many downloads / API hits a higher score than those which allow fewer downloads. If you don't use indexers with low limits or never reach them there's really no reason to set the priority - I never did.
+
+Indexer priority does not and can not in any way influence the decision of an external program which result to download or to decide a usenet result over or torrent result or whatever. Results from trackers (torznab results) are never considered duplicates because (unless you use a bunch of public trackers) because they're effectively different downloads.
