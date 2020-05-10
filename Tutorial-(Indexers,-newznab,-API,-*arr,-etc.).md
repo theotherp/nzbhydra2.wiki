@@ -96,4 +96,4 @@ By default all indexers have the same priority. The result from the indexer with
 
 The idea is that you assign indexers which allow many downloads / API hits a higher score than those which allow fewer downloads. If you don't use indexers with low limits or never reach them there's really no reason to set the priority - I never did.
 
-Indexer priority does not and can not in any way influence the decision of an external program which result to download or to decide a usenet result over or torrent result or whatever. Results from trackers (torznab results) are never considered duplicates because (unless you use a bunch of public trackers) because they're effectively different downloads.
+Indexer priority does not and can not in any way influence the decision of an external program which result to download or to decide a usenet result over or torrent result or whatever. Results from trackers (torznab results) are never considered duplicates of anything because (unless you use a bunch of public trackers) because they're effectively different downloads.
