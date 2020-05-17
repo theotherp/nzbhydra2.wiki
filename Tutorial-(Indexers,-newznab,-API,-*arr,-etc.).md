@@ -55,6 +55,8 @@ So let's say you entered NZBHydra into Sonarr. Sonarr makes an update query ever
 ## Query generation
 To "fix" this you can enable query generation. That means NZBHydra will convert the ID into a title and, if needed, add season and episode to a query and make a text based query using the SEARCH function. In the example above the indexer will be queried using `"Generic TV Show" s01e12`. It's also possible to enable this only as a fallback which means that an indexer supporting the search type and ID will be searched using these and, if it doesn't return any results, NZBHydra will then execute a search using the generated query.
 
+Short note about raw search engine (Binsearch, Nzbindex, etc.): These never support any kind of IDs. You can only search them using plain text queries so if you want to use them with *arr you'll have to enable query generation.
+
 ## Manual configuration of caps
 It's almost never a good idea to manually change the search types and IDs that NZBHydra determined to be supported by an indexer. If you remove any you will get less results and if you add any that aren't actually supported you will get errors.
 
