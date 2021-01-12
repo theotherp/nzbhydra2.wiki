@@ -30,28 +30,28 @@ sudo adduser --system --no-create-home --group nzbhydra2
 #### Copy nzbhydra2 to /opt:
 ~~~bash
 cd ~/Downloads/nzbhydra2-3.9.0-linux
-sudo mkdir -p /opt/nzbhydra2/bin
-sudo cp -rp lib/ /opt/nzbhydra2/bin/lib
-sudo cp nzbhydra2* LICENSE changelog.md readme.md /opt/nzbhydra2/bin
+sudo mkdir -p /opt/nzbhydra2
+sudo cp -rp lib/ /opt/nzbhydra2/lib
+sudo cp nzbhydra2* LICENSE changelog.md readme.md /opt/nzbhydra2
 ~~~
 
-set permission:
+Set permissions:
 ~~~bash
-sudo chmod +x /opt/nzbhydra2/bin/nzbhydra2
+sudo chmod +x /opt/nzbhydra2/nzbhydra2
 sudo chown -R nzbhydra2:nzbhydra2 /opt/nzbhydra2/
 ~~~
 
-### Edit nzbhydra2.service in systemd
+#### Edit nzbhydra2.service in systemd:
 ~~~bash
 vi systemd/nzbhydra2.service
 ~~~
 Change the following to look like this:\
 User=nzbhydra2\
 Group=nzbhydra2\
-WorkingDirectory=/opt/nzbhydra2/bin\
-ExecStart=/opt/nzbhydra2/bin/nzbhydra2 --nobrowser
+WorkingDirectory=/opt/nzbhydra2\
+ExecStart=/opt/nzbhydra2/nzbhydra2 --nobrowser
 
-### Install nzbhydra2 service
+#### Install nzbhydra2 service:
 ~~~bash
 sudo cp systemd/nzbhydra2.service /lib/systemd/system/
 ~~~
