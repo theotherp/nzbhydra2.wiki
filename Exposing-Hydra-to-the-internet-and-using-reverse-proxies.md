@@ -52,6 +52,9 @@ It also works best if you use the same URL base in the reverse proxy and for hyd
 			proxy_set_header        X-Forwarded-Proto	$scheme;
 			proxy_set_header        X-Forwarded-Host	$host;
 			proxy_redirect off;
+                        proxy_http_version 1.1;
+                        proxy_set_header Upgrade $http_upgrade;
+                        proxy_set_header Connection "upgrade";
 		}
 	}
 
