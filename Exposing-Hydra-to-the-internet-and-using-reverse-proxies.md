@@ -1,6 +1,7 @@
 If you want your Hydra instance to be accessible from other computers I strongly recommend putting it behind a basic auth protected reverse proxy (e.g. Apache or nginx).
 
-Make sure to include all the important headers (x-forwarded-to, x-forwarded-proto and host or x-forwarded-host). Also X-Forwarded-For to get the actual IPs of callers and x-forwarded-port if the port is not 80 or 443
+Make sure to include all the important headers (x-forwarded-to, x-forwarded-proto and host or x-forwarded-host). Also X-Forwarded-For to get the actual IPs of callers and x-forwarded-port if the port is not 80 or 443.
+It also works best if you use the same URL base in the reverse proxy and for hydra (i.e. `/nzbhydra2` as the location in nginx and as URL base in the hydra config).
 
 # Apache
 	<VirtualHost *:443>
@@ -41,7 +42,7 @@ Make sure to include all the important headers (x-forwarded-to, x-forwarded-prot
 
 		location /nzbhydra2 {
                                #Use the URL base you entered in NZBHydra. If you didn't enter any use the URL up to the port,
-                               #e.g. http://127.0.0.1:5076/
+                               #e.g. http://127.0.0.1:5076/nzbhydra2
 			proxy_pass http://127.0.0.1:5076/nzbhydra2;
 			proxy_set_header        X-Real-IP			$remote_addr;
 			proxy_set_header        Host				$host;
