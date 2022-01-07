@@ -41,8 +41,9 @@ It also works best if you use the same URL base in the reverse proxy and for hyd
 		ssl_certificate_key  nzbhydra.key;
 
 		location /nzbhydra2 {
-                               #Use the URL base you entered in NZBHydra. If you didn't enter any use the URL up to the port,
-                               #e.g. http://127.0.0.1:5076/nzbhydra2
+                        #Use the URL base you entered in NZBHydra. If you didn't enter any use the URL up to the port,
+                        #e.g. http://127.0.0.1:5076/nzbhydra2
+                        #Use the same URL path as the location
 			proxy_pass http://127.0.0.1:5076/nzbhydra2;
 			proxy_set_header        X-Real-IP			$remote_addr;
 			proxy_set_header        Host				$host;
