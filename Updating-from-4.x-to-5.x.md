@@ -24,8 +24,8 @@ In any case I recommend shutting down NZBHydra and making a complete copy of the
 Then:
 
 - On docker just pull the latest image.
-- For x64: Delete the `lib` folder in the NZBHydra folder. Download the appropriate release zip and extract it into the NZBHydra folder, overwriting all files.
-- For all the others: Download the "generic" release zip and extract it into the NZBHydra folder, overwriting all files.
+- For x64: Delete the `lib` folder in the NZBHydra folder. Download the appropriate [release zip](https://github.com/theotherp/nzbhydra2/releases/latest) and extract it into the NZBHydra folder, overwriting all files.
+- For all the others: Download the ["generic" release zip](https://github.com/theotherp/nzbhydra2/releases/latest) and extract it into the NZBHydra folder, overwriting all files.
 
 Afterwards start NZBHydra as usual. Give it some time to migrate the database. Hopefully everything went fine and you have a shiny new NZBHydra update which requires no Java and runs faster and with less RAM - what more could you want?
 If you don't need Java for anything else feel free to uninstall it.
