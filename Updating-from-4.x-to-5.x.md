@@ -1,6 +1,3 @@
-# 5.0.0 is buggy, please wait a bit. Sorry about that...
-
-
 ### What changed
 
 While version 5.0.0 offers no new features per se, a lot has changed under the hood. I've upgraded many of the libraries and upgraded the main framework to a new major version.
