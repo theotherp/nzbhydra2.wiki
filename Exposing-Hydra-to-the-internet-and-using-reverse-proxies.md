@@ -71,6 +71,33 @@ It also works best if you use the same URL base in the reverse proxy and for hyd
 		to /nzbhydra2/
 	}
 
+# Traefik
+```
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: nzbhydra-ingress-https
+  namespace: nzbhydra
+spec:
+entryPoints:
+    - websecure
+routes:
+  - match: Host(`nzbhydra.example.com`)
+    kind: Rule
+    priority: 10
+    services:
+      - name: nzbhydra-service
+    port: 5076
+```
+Assuming you have configured the ingress with HTTPS (like in the example above) but are proxying requests to Nzbhydra in your docker / kubernetes cluster which are just listening on HTTP. You will see '400 bad request' errors.
+You need to tell Traefik to forward the x-forwarded- headers to the destination:
+```
+additionalArguments:
+  - --entryPoints.web.proxyProtocol.insecure
+  - --entryPoints.web.forwardedHeaders.insecure
+```
+
+# General
 In the main settings set your "URL base" to "/nzbhydra2" if you used a path in the reverse proxy. Leave it empty if you don't (for example "ProxyPass / http://127.0.0.1:5076/", which is unusual). 
 
 If you have selected to add NZBs to downloaders by sending links make sure that you call Hydra using an address that is reachable by the downloader.
