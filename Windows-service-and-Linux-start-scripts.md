@@ -13,6 +13,7 @@ Take the scripts as a pointer. I'm not a linux expert.
 - You know how to unzip a file (unzip nzbhydra2-3.9.0-linux.zip -d ~/Downloads/nzbhydra2-3.9.0-linux)
 - You know how to edit a file
 - You have unzipped the nzbhydra2-3.9.0-linux.zip into your home's Downloads directory (~/Downloads/nzbhydra2-3.9.0-linux)
+- You have python 3 installed
 
 ### Tested on LinuxMint 20.1 with nzbHydra2 v3.9.0
 
@@ -31,13 +32,11 @@ sudo adduser --system --no-create-home --group nzbhydra2
 ~~~bash
 cd ~/Downloads/nzbhydra2-3.9.0-linux
 sudo mkdir -p /opt/nzbhydra2
-sudo cp -rp lib/ /opt/nzbhydra2/lib
 sudo cp nzbhydra2* LICENSE changelog.md readme.md /opt/nzbhydra2
 ~~~
 
 Set permissions:
 ~~~bash
-sudo chmod +x /opt/nzbhydra2/nzbhydra2
 sudo chown -R nzbhydra2:nzbhydra2 /opt/nzbhydra2/
 ~~~
 
@@ -48,8 +47,8 @@ vi systemd/nzbhydra2.service
 Change the following to look like this:\
 User=nzbhydra2\
 Group=nzbhydra2\
-WorkingDirectory=/opt/nzbhydra2\
-ExecStart=/opt/nzbhydra2/nzbhydra2 --nobrowser
+WorkingDirectory=/opt/nzbhydra2/
+ExecStart=python3 /opt/nzbhydra2/nzbhydra2wrapperPy3.py --nobrowser
 
 #### Install nzbhydra2 service:
 ~~~bash
