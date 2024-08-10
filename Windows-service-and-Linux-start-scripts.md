@@ -15,7 +15,7 @@ Take the scripts as a pointer. I'm not a linux expert.
 - You have unzipped the nzbhydra2-3.9.0-linux.zip into your home's Downloads directory (~/Downloads/nzbhydra2-3.9.0-linux)
 - You have python 3 installed
 
-### Tested on LinuxMint 20.1 with nzbHydra2 v3.9.0
+### This is more of a rough guideline. 
 
 ### High Level Steps
 - Create a system account called nzbhydra2
@@ -30,9 +30,11 @@ sudo adduser --system --no-create-home --group nzbhydra2
 
 #### Copy nzbhydra2 to /opt:
 ~~~bash
-cd ~/Downloads/nzbhydra2-3.9.0-linux
+cd ~
+wget https://github.com/theotherp/nzbhydra2/releases/download/v7.3.0/nzbhydra2-7.3.0-amd64-linux.zip (or latest version)
+unzip nzbhydra2-7.3.0-amd64-linux.zip -d nzbhydra2
 sudo mkdir -p /opt/nzbhydra2
-sudo cp nzbhydra2* LICENSE changelog.md readme.md /opt/nzbhydra2
+sudo cp -r nzbhydra2/* /opt/nzbhydra2
 ~~~
 
 Set permissions:
