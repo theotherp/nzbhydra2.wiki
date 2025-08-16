@@ -2,7 +2,7 @@
 Hydra exposes an external API for NZB searches which is compatible with the [newznab specification](http://newznab.readthedocs.io/en/latest/misc/api/). Access it via `<yourFullUrl>/api`, e.g. `http://127.0.0.1:5076/api`.
 
 Additional parameters are:
-`minage`, `minsize`, `maxsize` and `cachetime` (see below). You can provide an `indexers` parameter with a comma separated list of the names of the indexers to be used in the query.
+`minage`, `minsize`, `maxsize` and `cachetime` (see below). You can provide an `indexers` parameter with a comma separated list of the names of the indexers to be used in the query. Use `o=json` to output as JSON which is easier to process in custom tools and scripts.
 
 Supported media IDs:
 `tvdbid`, `rid`, `tvmazeid`, `imdbid` and `tmdbid`.
