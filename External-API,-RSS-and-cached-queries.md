@@ -36,6 +36,7 @@ Further data and examples can be obtained by visiting the stats and history page
 Example request:
 ```
 {
+  "apikey": "apikey",
   "after": "2018-11-28T09:20:50.190Z",
   "before": "2018-12-29T09:20:50.190Z",
   "includeDisabled": true,
