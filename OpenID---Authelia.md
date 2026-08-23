@@ -24,6 +24,8 @@ identity_providers:
           - 'query'
         token_endpoint_auth_method: 'client_secret_basic'
         authorization_policy: 'two_factor'   # or 'one_factor', per your Authelia policy
+        consent_mode: pre-configured
+        pre_configured_consent_duration: 1M
 ```
  
 Generate a random secret and its hash:
